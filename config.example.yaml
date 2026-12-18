@@ -1,0 +1,43 @@
+# Copy to config.yaml and edit. Secrets (API keys, passwords) go in .env, not here.
+
+camera:
+  # RTSP URL of the coop camera. Most IP cameras use something like:
+  #   rtsp://USER:PASS@192.168.1.50:554/stream1
+  # A USB webcam index ("0") or a video file path also works.
+  url: "rtsp://user:pass@192.168.1.50:554/stream1"
+  sample_interval_s: 60      # analyse at most one frame this often while there is activity
+  idle_interval_s: 600       # analyse at least this often even when nothing moves
+  motion_threshold: 0.02     # fraction of pixels that must change to count as activity
+  max_width: 1280            # frames are resized to this width before analysis
+  offline_after_s: 300       # alert if no frame arrives for this long
+
+flock:
+  size: 6                    # how many birds you keep
+  notes: "Mixed flock of hybrid layers, about 2 years old."  # anything Claude should know
+
+analysis:
+  model: "claude-opus-5-5"   # change to claude-sonnet-5-5 or claude-haiku-5-5 to cut cost
+  routine_effort: "low"      # effort for every routine frame
+  confirm_effort: "high"     # effort when re-checking an urgent finding
+  confirm_frames: 3          # recent frames sent with the re-check
+
+alerts:
+  feed_low_pct: 20
+  water_low_pct: 20
+  cooldown_minutes: 120      # don't repeat the same alert within this window
+  watch_repeat_count: 3      # a 'watch' health sign seen this many times ...
+  watch_window_minutes: 30   # ... within this window becomes an alert
+  practice_repeat_count: 2   # a poor-practice issue must persist for this many checks
+  no_eggs_by: "17:00"        # alert if no eggs have been seen by this time
+  quiet_hours: ["22:00", "06:00"]  # no 'watch' texts at night (email only); urgent ones always text
+  sms_on: ["urgent", "watch"]  # severities that send a live text message
+  email_on: ["urgent", "watch"]
+
+storage:
+  data_dir: "data"           # SQLite database and evidence frames
+  notes_dir: "notes"         # daily Markdown notes
+
+dashboard:
+  host: "127.0.0.1"
+  port: 8080
+  public_url: ""             # e.g. http://192.168.1.20:8080 to put a link in texts
